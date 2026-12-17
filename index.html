@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CekIkan - Aplikasi Cek Kesegaran & Edukasi Ikan Segar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f9ff;
+    }
+    .tab-active {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+    .option-card input:checked + div {
+      border-color: #0284c7;
+      background-color: #e0f2fe;
+      box-shadow: 0 0 0 2px #0284c7;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-sky-900 via-sky-800 to-teal-700 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-sm">
+          <i class="fa-solid fa-fish-fins text-2xl text-teal-300"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight leading-none">CekIkan</h1>
+          <p class="text-xs text-sky-200 mt-1">Pengecekan Kesegaran & Edukasi Ikan Segar</p>
+        </div>
+      </div>
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-white/15 px-3 py-1.5 rounded-full">
+        <i class="fa-brands fa-github"></i> Siap GitHub Pages
+      </span>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="max-w-4xl mx-auto w-full px-4 mt-6">
+    <div class="bg-white p-1.5 rounded-2xl shadow-sm border border-sky-100 grid grid-cols-3 gap-1.5">
+      <button onclick="switchTab('cek')" id="btn-cek" class="tab-btn tab-active py-2.5 px-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-clipboard-check"></i> <span>Cek Kesegaran</span>
+      </button>
+      <button onclick="switchTab('edukasi')" id="btn-edukasi" class="tab-btn text-slate-600 hover:bg-sky-50 py-2.5 px-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-book-open"></i> <span>Edukasi</span>
+      </button>
+      <button onclick="switchTab('riwayat')" id="btn-riwayat" class="tab-btn text-slate-600 hover:bg-sky-50 py-2.5 px-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left"></i> <span>Riwayat</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto w-full px-4 py-6 flex-1">
+
+    <!-- TAB 1: CEK KESEGARAN -->
+    <section id="tab-cek" class="space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-sky-100">
+        <h2 class="text-lg font-bold text-sky-900 mb-1">Formulir Uji Organoleptik Sederhana</h2>
+        <p class="text-sm text-slate-500 mb-5">Pilih kondisi fisik ikan yang sedang Anda periksa berdasarkan 5 indikator utama.</p>
+
+        <form id="freshnessForm" class="space-y-6">
+          <!-- Nama Ikan -->
+          <div>
+            <label for="fishName" class="block text-sm font-semibold text-slate-700 mb-1.5">Jenis / Nama Ikan (Opsional)</label>
+            <input type="text" id="fishName" placeholder="Contoh: Ikan Kembung, Tongkol, Kakap..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+          </div>
+
+          <!-- 1. Mata -->
+          <div>
+            <p class="text-sm font-bold text-sky-900 mb-2"><i class="fa-regular fa-eye text-sky-600 mr-1.5"></i>1. Kondisi Mata</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="mata" value="3" class="sr-only" required>
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-emerald-700">Jernih & Cembung</div>
+                  <div class="text-xs text-slate-500 mt-1">Kornea bening, pupil hitam mengilap.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="mata" value="2" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-amber-700">Agak Keruh</div>
+                  <div class="text-xs text-slate-500 mt-1">Bola mata sedikit datar atau agak pudar.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="mata" value="1" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-rose-700">Cekung & Keruh</div>
+                  <div class="text-xs text-slate-500 mt-1">Tenggelam, berwarna putih/kemerahan.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. Insang -->
+          <div>
+            <p class="text-sm font-bold text-sky-900 mb-2"><i class="fa-solid fa-lungs text-sky-600 mr-1.5"></i>2. Warna Insang</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="insang" value="3" class="sr-only" required>
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-emerald-700">Merah Cerah</div>
+                  <div class="text-xs text-slate-500 mt-1">Bersih, sedikit lendir bening.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="insang" value="2" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-amber-700">Merah Pucat</div>
+                  <div class="text-xs text-slate-500 mt-1">Mulai kecokelatan di tepinya.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="insang" value="1" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-rose-700">Cokelat / Abu-abu</div>
+                  <div class="text-xs text-slate-500 mt-1">Berlendir tebal dan berbau tajam.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. Bau -->
+          <div>
+            <p class="text-sm font-bold text-sky-900 mb-2"><i class="fa-solid fa-wind text-sky-600 mr-1.5"></i>3. Aroma / Bau</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="bau" value="3" class="sr-only" required>
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-emerald-700">Segar Khas Laut</div>
+                  <div class="text-xs text-slate-500 mt-1">Tidak amis menyengat, aroma segar.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="bau" value="2" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-amber-700">Netral / Agak Amis</div>
+                  <div class="text-xs text-slate-500 mt-1">Mulai tercium bau amis ringan.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="bau" value="1" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-rose-700">Busuk / Asam</div>
+                  <div class="text-xs text-slate-500 mt-1">Bau amonia atau tengik menyengat.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 4. Tekstur Daging -->
+          <div>
+            <p class="text-sm font-bold text-sky-900 mb-2"><i class="fa-solid fa-hand-pointer text-sky-600 mr-1.5"></i>4. Tekstur Daging (Saat Ditekan)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="tekstur" value="3" class="sr-only" required>
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-emerald-700">Kenyal & Elastis</div>
+                  <div class="text-xs text-slate-500 mt-1">Cepat kembali ke bentuk semula.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="tekstur" value="2" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-amber-700">Agak Lunak</div>
+                  <div class="text-xs text-slate-500 mt-1">Kembali perlahan setelah ditekan.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="tekstur" value="1" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-rose-700">Lembek & Berbekas</div>
+                  <div class="text-xs text-slate-500 mt-1">Bekas jari tidak kembali / mudah hancur.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 5. Kulit & Sisik -->
+          <div>
+            <p class="text-sm font-bold text-sky-900 mb-2"><i class="fa-solid fa-shield-halved text-sky-600 mr-1.5"></i>5. Kulit & Sisik</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="sisik" value="3" class="sr-only" required>
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-emerald-700">Mengilap & Kuat</div>
+                  <div class="text-xs text-slate-500 mt-1">Sisik menempel kuat, lendir tipis bening.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="sisik" value="2" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-amber-700">Agak Kusam</div>
+                  <div class="text-xs text-slate-500 mt-1">Beberapa sisik mulai mudah lepas.</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="sisik" value="1" class="sr-only">
+                <div class="border border-slate-200 rounded-xl p-3.5 transition hover:border-sky-300 h-full">
+                  <div class="font-semibold text-sm text-rose-700">Pudar & Mudah Lepas</div>
+                  <div class="text-xs text-slate-500 mt-1">Lendir tebal kekuningan/keruh.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-2 flex gap-3">
+            <button type="submit" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass-chart"></i> Analisis Kesegaran Ikan
+            </button>
+            <button type="reset" onclick="hideResult()" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 font-semibold transition">
+              Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Result Box -->
+      <div id="resultBox" class="hidden rounded-2xl p-6 shadow-md border">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span id="resultBadge" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2"></span>
+            <h3 id="resultTitle" class="text-2xl font-extrabold"></h3>
+            <p id="resultDesc" class="text-sm mt-1.5"></p>
+          </div>
+          <div class="text-center bg-white/80 rounded-2xl p-4 min-w-[110px] border border-black/5">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Skor</div>
+            <div id="resultScore" class="text-3xl font-black text-sky-900">0/15</div>
+          </div>
+        </div>
+        <div id="resultAdvice" class="mt-4 pt-4 border-t border-black/10 text-sm font-medium"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EDUKASI -->
+    <section id="tab-edukasi" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-sky-100">
+        <h2 class="text-lg font-bold text-sky-900 mb-2">Panduan Mengenali Ikan Segar vs Tidak Segar</h2>
+        <p class="text-sm text-slate-600 mb-5">Gunakan perbandingan cepat ini saat berbelanja di pasar atau supermarket agar mendapatkan nutrisi terbaik dan terhindar dari keracunan makanan.</p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-50 text-sky-900">
+                <th class="p-3 rounded-tl-xl font-bold border-b border-sky-100">Indikator</th>
+                <th class="p-3 font-bold border-b border-sky-100 text-emerald-700"><i class="fa-solid fa-check-circle mr-1"></i>Ikan Segar</th>
+                <th class="p-3 rounded-tr-xl font-bold border-b border-sky-100 text-rose-700"><i class="fa-solid fa-times-circle mr-1"></i>Tidak Segar / Busuk</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">Mata</td>
+                <td class="p-3 text-slate-600">Jernih, cembung, pupil hitam mengilap.</td>
+                <td class="p-3 text-slate-600">Keruh, cekung, tenggelam, berwarna kusam/merah.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">Insang</td>
+                <td class="p-3 text-slate-600">Merah cerah segar, bersih, tidak berlendir tebal.</td>
+                <td class="p-3 text-slate-600">Cokelat, abu-abu, berlendir keruh dan bau.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">Aroma</td>
+                <td class="p-3 text-slate-600">Segar khas laut / air bersih.</td>
+                <td class="p-3 text-slate-600">Amis tajam, asam, atau berbau amonia/busuk.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">Daging</td>
+                <td class="p-3 text-slate-600">Kenyal, elastis, langsung membal saat ditekan.</td>
+                <td class="p-3 text-slate-600">Lembek, lunak, meninggalkan bekas jari.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">Sisik & Kulit</td>
+                <td class="p-3 text-slate-600">Mengilap, warna cerah, sisik menempel kuat.</td>
+                <td class="p-3 text-slate-600">Pudar, kusam, sisik mudah rontok, lendir lengket.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tips Penyimpanan -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-teal-50 rounded-2xl p-5 border border-teal-100">
+          <h3 class="font-bold text-teal-900 mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-snowflake text-teal-600"></i> Tips Penyimpanan Ikan Segar
+          </h3>
+          <ul class="text-sm text-teal-800 space-y-2 list-disc list-inside">
+            <li>Bersihkan isi perut dan insang sebelum disimpan.</li>
+            <li>Keringkan permukaan ikan dengan tisu dapur.</li>
+            <li>Simpan di wadah kedap udara atau plastik zip-lock.</li>
+            <li>Suhu kulkas (chiller): tahan 1–2 hari. Suhu freezer: tahan 1–3 bulan.</li>
+          </ul>
+        </div>
+        <div class="bg-amber-50 rounded-2xl p-5 border border-amber-100">
+          <h3 class="font-bold text-amber-900 mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Waspada Ikan Berformalin
+          </h3>
+          <ul class="text-sm text-amber-800 space-y-2 list-disc list-inside">
+            <li>Tidak dihinggapi lalat meskipun diletakkan di ruang terbuka.</li>
+            <li>Daging terasa sangat kaku/keras tidak alami dan tidak ada bau ikan sama sekali.</li>
+            <li>Insang berwarna merah tua pucat atau sangat mencolok tidak merata.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RIWAYAT -->
+    <section id="tab-riwayat" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-sky-100">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-sky-900">Riwayat Pengecekan</h2>
+            <p class="text-xs text-slate-500">Data tersimpan otomatis di browser Anda (localStorage).</p>
+          </div>
+          <button onclick="clearHistory()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg border border-rose-200 transition">
+            <i class="fa-solid fa-trash mr-1"></i> Hapus Semua
+          </button>
+        </div>
+        <div id="historyList" class="space-y-3">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-sky-100 py-4 mt-8">
+    <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500">
+      &copy; 2026 CekIkan — Aplikasi Edukasi & Uji Kesegaran Ikan. Berjalan 100% di sisi klien (HTML/CSS/JS).
+    </div>
+  </footer>
+
+  <script>
+    // Navigasi Tab
+    function switchTab(tab) {
+      ['cek', 'edukasi', 'riwayat'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`btn-${t}`);
+        if (t === tab) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-600', 'hover:bg-sky-50');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-600', 'hover:bg-sky-50');
+        }
+      });
+      if (tab === 'riwayat') renderHistory();
+    }
+
+    function hideResult() {
+      document.getElementById('resultBox').classList.add('hidden');
+    }
+
+    // Proses Form Cek Kesegaran
+    document.getElementById('freshnessForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const fishName = document.getElementById('fishName').value.trim() || 'Ikan Tanpa Nama';
+      const mata = parseInt(formData.get('mata'));
+      const insang = parseInt(formData.get('insang'));
+      const bau = parseInt(formData.get('bau'));
+      const tekstur = parseInt(formData.get('tekstur'));
+      const sisik = parseInt(formData.get('sisik'));
+
+      const score = mata + insang + bau + tekstur + sisik;
+      let status, badge, title, desc, advice, boxClass, badgeClass;
+
+      if (score >= 13) {
+        status = 'Segar';
+        badge = 'Kualitas Sangat Baik';
+        title = `${fishName} Sangat Segar!`;
+        desc = 'Semua indikator fisik menunjukkan ikan dalam kondisi prima dan layak dikonsumsi.';
+        advice = 'Saran: Segera olah atau simpan dalam wadah tertutup di kulkas/freezer agar kesegarannya terjaga.';
+        boxClass = 'bg-emerald-50 border-emerald-200 text-emerald-900';
+        badgeClass = 'bg-emerald-200 text-emerald-800';
+      } else if (score >= 9) {
+        status = 'Kurang Segar';
+        badge = 'Kualitas Sedang';
+        title = `${fishName} Mulai Menurun Kesegarannya`;
+        desc = 'Beberapa indikator sudah tidak prima. Ikan masih bisa diolah namun tidak disarankan untuk disimpan lama.';
+        advice = 'Saran: Segera masak hingga matang sempurna hari ini dengan bumbu/rempah kuat (seperti goreng, gulai, atau balado).';
+        boxClass = 'bg-amber-50 border-amber-200 text-amber-900';
+        badgeClass = 'bg-amber-200 text-amber-800';
+      } else {
+        status = 'Tidak Segar';
+        badge = 'Berisiko / Tidak Layak';
+        title = `${fishName} Tidak Segar!`;
+        desc = 'Banyak indikator menunjukkan pembusukan telah terjadi dan berisiko menyebabkan gangguan pencernaan.';
+        advice = 'Saran: Sebaiknya hindari pembelian atau jangan dikonsumsi demi keamanan kesehatan Anda.';
+        boxClass = 'bg-rose-50 border-rose-200 text-rose-900';
+        badgeClass = 'bg-rose-200 text-rose-800';
+      }
+
+      // Tampilkan hasil
+      const resultBox = document.getElementById('resultBox');
+      resultBox.className = `rounded-2xl p-6 shadow-md border ${boxClass}`;
+      document.getElementById('resultBadge').className = `inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2 ${badgeClass}`;
+      document.getElementById('resultBadge').textContent = badge;
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resultDesc').textContent = desc;
+      document.getElementById('resultScore').textContent = `${score}/15`;
+      document.getElementById('resultAdvice').textContent = advice;
+      resultBox.classList.remove('hidden');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      // Simpan ke localStorage
+      saveHistory({
+        name: fishName,
+        score,
+        status,
+        date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+      });
+    });
+
+    // Manajemen Riwayat (localStorage)
+    function saveHistory(entry) {
+      const history = JSON.parse(localStorage.getItem('cekikan_history') || '[]');
+      history.unshift(entry);
+      localStorage.setItem('cekikan_history', JSON.stringify(history.slice(0, 20)));
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      const history = JSON.parse(localStorage.getItem('cekikan_history') || '[]');
+
+      if (history.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Belum ada riwayat pengecekan. Silakan lakukan cek di tab pertama.</div>`;
+        return;
+      }
+
+      list.innerHTML = history.map(item => {
+        const badgeColor = item.status === 'Segar' ? 'bg-emerald-100 text-emerald-700' :
+                           item.status === 'Kurang Segar' ? 'bg-amber-100 text-amber-700' :
+                           'bg-rose-100 text-rose-700';
+        return `
+          <div class="flex items-center justify-between p-4 rounded-xl border border-slate-100 bg-slate-50">
+            <div>
+              <div class="font-bold text-slate-800">${item.name}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${item.date}</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${badgeColor}">${item.status}</span>
+              <span class="font-extrabold text-sky-900 text-sm">${item.score}/15</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clearHistory() {
+      localStorage.removeItem('cekikan_history');
+      renderHistory();
+    }
+  </script>
+</body>
+</html>
